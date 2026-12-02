@@ -26,9 +26,9 @@ public class Hotel implements Serializable {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long id;
 	private String nombre;
-	private String localidad;
-	private String direccion;
-	private Categoria categoria;
+	private String locali;
+	private String dir;
+	private Categoria cat;
 	
 	@OneToMany(mappedBy = "hotel", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<Reserva> reservas = new ArrayList<Reserva>();
@@ -55,9 +55,9 @@ public class Hotel implements Serializable {
 		super();
 		this.id = id;
 		this.nombre = nombre;
-		this.localidad = localidad;
-		this.direccion = direccion;
-		this.categoria = categoria;
+		this.locali = localidad;
+		this.dir = direccion;
+		this.cat = categoria;
 		this.habitaciones = habitaciones;
 	}
 
@@ -78,27 +78,27 @@ public class Hotel implements Serializable {
 	}
 
 	public String getLocalidad() {
-		return localidad;
+		return locali;
 	}
 
 	public void setLocalidad(String localidad) {
-		this.localidad = localidad;
+		this.locali = localidad;
 	}
 
 	public String getDireccion() {
-		return direccion;
+		return dir;
 	}
 
 	public void setDireccion(String direccion) {
-		this.direccion = direccion;
+		this.dir = direccion;
 	}
 
 	public Categoria getCategoria() {
-		return categoria;
+		return cat;
 	}
 
 	public void setCategoria(Categoria categoria) {
-		this.categoria = categoria;
+		this.cat = categoria;
 	}
 	
 	public List<Habitacion> getHabitaciones() {
@@ -118,13 +118,13 @@ public class Hotel implements Serializable {
 
 	@Override
 	public String toString() {
-		return "Hotel [id=" + id + ", nombre=" + nombre + ", localidad=" + localidad + ", direccion=" + direccion
-				+ ", categoria=" + categoria + "]";
+		return "Hotel [id=" + id + ", nombre=" + nombre + ", localidad=" + locali + ", direccion=" + dir
+				+ ", categoria=" + cat + "]";
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(categoria, direccion, Long.valueOf(id), localidad, nombre);
+		return Objects.hash(cat, dir, Long.valueOf(id), locali, nombre);
 	}
 
 	@Override
@@ -136,8 +136,8 @@ public class Hotel implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		Hotel other = (Hotel) obj;
-		return categoria == other.categoria && Objects.equals(direccion, other.direccion) && id == other.id
-				&& Objects.equals(localidad, other.localidad) && Objects.equals(nombre, other.nombre);
+		return cat == other.cat && Objects.equals(dir, other.dir) && id == other.id
+				&& Objects.equals(locali, other.locali) && Objects.equals(nombre, other.nombre);
 	}
 
 	public List<Reserva> getReservas() {

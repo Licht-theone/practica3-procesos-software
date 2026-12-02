@@ -12,10 +12,10 @@ import jakarta.persistence.Embeddable;
  */
 @Embeddable
 public class DatosPago implements Serializable {
-	private String numTarjeta;
+	private String numTarj;
 	private String cvc;
-	private int mesCaducidad;
-	private int anhoCaducidad;
+	private int mesCad;
+	private int anhoCad;
 	private TipoTarjeta tipo;
 	
 	public DatosPago( ) {
@@ -32,19 +32,19 @@ public class DatosPago implements Serializable {
 	 */
 	public DatosPago(String numTarjeta, String cvc, int mesCaducidad, int anhoCaducidad, TipoTarjeta tipo) {
 		super();
-		this.numTarjeta = numTarjeta;
+		this.numTarj = numTarjeta;
 		this.cvc = cvc;
-		this.mesCaducidad = mesCaducidad;
-		this.anhoCaducidad = anhoCaducidad;
+		this.mesCad = mesCaducidad;
+		this.anhoCad = anhoCaducidad;
 		this.tipo = tipo;
 	}
 
 	public String getNumTarjeta() {
-		return numTarjeta;
+		return numTarj;
 	}
 
 	public void setNumTarjeta(String numTarjeta) {
-		this.numTarjeta = numTarjeta;
+		this.numTarj = numTarjeta;
 	}
 
 	public String getCvc() {
@@ -56,19 +56,19 @@ public class DatosPago implements Serializable {
 	}
 
 	public int getMesCaducidad() {
-		return mesCaducidad;
+		return mesCad;
 	}
 
 	public void setMesCaducidad(int mesCaducidad) {
-		this.mesCaducidad = mesCaducidad;
+		this.mesCad = mesCaducidad;
 	}
 
 	public int getAnhoCaducidad() {
-		return anhoCaducidad;
+		return anhoCad;
 	}
 
 	public void setAnhoCaducidad(int anhoCaducidad) {
-		this.anhoCaducidad = anhoCaducidad;
+		this.anhoCad = anhoCaducidad;
 	}
 
 	public TipoTarjeta getTipo() {
@@ -81,13 +81,13 @@ public class DatosPago implements Serializable {
 
 	@Override
 	public String toString() {
-		return "DatosPago [numTarjeta=" + numTarjeta + ", cvc=" + cvc + ", mesCaducidad=" + mesCaducidad
-				+ ", anhoCaducidad=" + anhoCaducidad + ", tipo=" + tipo + "]";
+		return "DatosPago [numTarjeta=" + numTarj + ", cvc=" + cvc + ", mesCaducidad=" + mesCad
+				+ ", anhoCaducidad=" + anhoCad + ", tipo=" + tipo + "]";
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(Integer.valueOf(anhoCaducidad), cvc, Integer.valueOf(mesCaducidad), numTarjeta, tipo);
+		return Objects.hash(Integer.valueOf(anhoCad), cvc, Integer.valueOf(mesCad), numTarj, tipo);
 	}
 
 	@Override
@@ -99,8 +99,8 @@ public class DatosPago implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		DatosPago other = (DatosPago) obj;
-		return anhoCaducidad == other.anhoCaducidad && Objects.equals(cvc, other.cvc)
-				&& mesCaducidad == other.mesCaducidad && Objects.equals(numTarjeta, other.numTarjeta)
+		return anhoCad == other.anhoCad && Objects.equals(cvc, other.cvc)
+				&& mesCad == other.mesCad && Objects.equals(numTarj, other.numTarj)
 				&& tipo == other.tipo;
 	}
 	

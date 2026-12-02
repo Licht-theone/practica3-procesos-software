@@ -30,8 +30,8 @@ public class Reserva implements Serializable {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long id;
 	
-	private LocalDate fechaEntrada;
-	private LocalDate fechaSalida;
+	private LocalDate entrada;
+	private LocalDate salida;
 	
 	@OneToMany(mappedBy = "reserva", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<ReservaTipoHabitacion> lineasReserva = new ArrayList<ReservaTipoHabitacion>();
@@ -40,7 +40,7 @@ public class Reserva implements Serializable {
 	private DatosCliente cliente;
 	
 	@Embedded
-	private DatosPago datosPago;
+	private DatosPago pago;
 	
 	@ManyToOne
 	@JoinColumn(name = "hotel_fk")
@@ -66,11 +66,11 @@ public class Reserva implements Serializable {
 			DatosCliente cliente, DatosPago datosPago, Hotel hotel) {
 		super();
 		this.id = id;
-		this.fechaEntrada = fechaEntrada;
-		this.fechaSalida = fechaSalida;
+		this.entrada = fechaEntrada;
+		this.salida = fechaSalida;
 		this.lineasReserva = lineasReserva;
 		this.cliente = cliente;
-		this.datosPago = datosPago;
+		this.pago = datosPago;
 		this.hotel = hotel;
 	}
 
@@ -92,19 +92,19 @@ public class Reserva implements Serializable {
 	}
 
 	public LocalDate getFechaEntrada() {
-		return fechaEntrada;
+		return entrada;
 	}
 
 	public void setFechaEntrada(LocalDate fechaEntrada) {
-		this.fechaEntrada = fechaEntrada;
+		this.entrada = fechaEntrada;
 	}
 
 	public LocalDate getFechaSalida() {
-		return fechaSalida;
+		return salida;
 	}
 
 	public void setFechaSalida(LocalDate fechaSalida) {
-		this.fechaSalida = fechaSalida;
+		this.salida = fechaSalida;
 	}
 	
 	public List<ReservaTipoHabitacion> getLineasReserva() {
@@ -124,11 +124,11 @@ public class Reserva implements Serializable {
 	}
 
 	public DatosPago getDatosPago() {
-		return datosPago;
+		return pago;
 	}
 
 	public void setDatosPago(DatosPago datosPago) {
-		this.datosPago = datosPago;
+		this.pago = datosPago;
 	}
 
 	public void addLineaReserva(ReservaTipoHabitacion r) {
@@ -149,7 +149,7 @@ public class Reserva implements Serializable {
 	
 	private double calcularImporte() {
 		double total = 0;
-		long noches = ChronoUnit.DAYS.between(fechaEntrada, fechaSalida);
+		long noches = ChronoUnit.DAYS.between(entrada, salida);
 		for (ReservaTipoHabitacion res: lineasReserva) {
 			total += res.getNumHabitaciones() * (noches * res.getHabitacion().getPrecioPorNoche());
 		}
@@ -158,14 +158,14 @@ public class Reserva implements Serializable {
 
 	@Override
 	public String toString() {
-		return "Reserva [id=" + id + ", fechaEntrada=" + fechaEntrada + ", fechaSalida=" + fechaSalida
-				+ ", cliente=" + cliente + ", datosPago=" + datosPago + ", hotel="
+		return "Reserva [id=" + id + ", fechaEntrada=" + entrada + ", fechaSalida=" + salida
+				+ ", cliente=" + cliente + ", datosPago=" + pago + ", hotel="
 				+ hotel + "]";
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(cliente, datosPago, fechaEntrada, fechaSalida, hotel, Long.valueOf(id));
+		return Objects.hash(cliente, pago, entrada, salida, hotel, Long.valueOf(id));
 	}
 
 	@Override
@@ -177,8 +177,8 @@ public class Reserva implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		Reserva other = (Reserva) obj;
-		return Objects.equals(cliente, other.cliente) && Objects.equals(datosPago, other.datosPago)
-				&& Objects.equals(fechaEntrada, other.fechaEntrada) && Objects.equals(fechaSalida, other.fechaSalida)
+		return Objects.equals(cliente, other.cliente) && Objects.equals(pago, other.pago)
+				&& Objects.equals(entrada, other.entrada) && Objects.equals(salida, other.salida)
 				&& Objects.equals(hotel, other.hotel) && id == other.id;
 	}
 

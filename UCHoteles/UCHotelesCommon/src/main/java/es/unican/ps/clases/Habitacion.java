@@ -28,9 +28,9 @@ public class Habitacion implements Serializable {
 	@JoinColumn(name = "hotel_fk")
 	private Hotel hotel;
 	
-	private int disponibles;
+	private int disp;
 	private TipoHabitacion tipo;
-	private double precioPorNoche;
+	private double precNoch;
 	
 	/**
 	 * Constructor sin parametros para bbdd jpa
@@ -50,9 +50,9 @@ public class Habitacion implements Serializable {
 		super();
 		this.id = id;
 		this.hotel = hotel;
-		this.disponibles = disponibles;
+		this.disp = disponibles;
 		this.tipo = tipo;
-		this.precioPorNoche = precioPorNoche;
+		this.precNoch = precioPorNoche;
 	}
 
 	public long getId() {
@@ -72,11 +72,11 @@ public class Habitacion implements Serializable {
 	}
 
 	public int getDisponibles() {
-		return disponibles;
+		return disp;
 	}
 
 	public void setDisponibles(int disponibles) {
-		this.disponibles = disponibles;
+		this.disp = disponibles;
 	}
 
 	public TipoHabitacion getTipo() {
@@ -88,22 +88,22 @@ public class Habitacion implements Serializable {
 	}
 
 	public double getPrecioPorNoche() {
-		return precioPorNoche;
+		return precNoch;
 	}
 
 	public void setPrecioPorNoche(double precioPorNoche) {
-		this.precioPorNoche = precioPorNoche;
+		this.precNoch = precioPorNoche;
 	}
 
 	@Override
 	public String toString() {
-		return "Habitacion [id=" + id + ", hotel=" + hotel + ", disponibles=" + disponibles + ", tipo=" + tipo
-				+ ", precioPorNoche=" + precioPorNoche + "]";
+		return "Habitacion [id=" + id + ", hotel=" + hotel + ", disponibles=" + disp + ", tipo=" + tipo
+				+ ", precioPorNoche=" + precNoch + "]";
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(Integer.valueOf(disponibles), hotel, Long.valueOf(id), Double.valueOf(precioPorNoche),
+		return Objects.hash(Integer.valueOf(disp), hotel, Long.valueOf(id), Double.valueOf(precNoch),
 				tipo);
 	}
 
@@ -116,8 +116,8 @@ public class Habitacion implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		Habitacion other = (Habitacion) obj;
-		return disponibles == other.disponibles && Objects.equals(hotel, other.hotel) && id == other.id
-				&& Double.doubleToLongBits(precioPorNoche) == Double.doubleToLongBits(other.precioPorNoche)
+		return disp == other.disp && Objects.equals(hotel, other.hotel) && id == other.id
+				&& Double.doubleToLongBits(precNoch) == Double.doubleToLongBits(other.precNoch)
 				&& tipo == other.tipo;
 	}
 

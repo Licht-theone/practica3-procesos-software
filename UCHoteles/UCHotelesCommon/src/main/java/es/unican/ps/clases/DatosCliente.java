@@ -13,8 +13,8 @@ import jakarta.persistence.Embeddable;
 public class DatosCliente implements Serializable {
 	private String dni;
 	private String nombre;
-	private String primerApellido;
-	private String segundoApellido;
+	private String primerAp;
+	private String segunAp;
 	private String email;
 	
 	public DatosCliente() {
@@ -33,8 +33,8 @@ public class DatosCliente implements Serializable {
 		super();
 		this.dni = dni;
 		this.nombre = nombre;
-		this.primerApellido = primerApellido;
-		this.segundoApellido = segundoApellido;
+		this.primerAp = primerApellido;
+		this.segunAp = segundoApellido;
 		this.email = email;
 	}
 	
@@ -55,19 +55,19 @@ public class DatosCliente implements Serializable {
 	}
 
 	public String getPrimerApellido() {
-		return primerApellido;
+		return primerAp;
 	}
 
 	public void setPrimerApellido(String primerApellido) {
-		this.primerApellido = primerApellido;
+		this.primerAp = primerApellido;
 	}
 
 	public String getSegundoApellido() {
-		return segundoApellido;
+		return segunAp;
 	}
 
 	public void setSegundoApellido(String segundoApellido) {
-		this.segundoApellido = segundoApellido;
+		this.segunAp = segundoApellido;
 	}
 
 	public String getEmail() {
@@ -80,13 +80,13 @@ public class DatosCliente implements Serializable {
 
 	@Override
 	public String toString() {
-		return "DatosCliente [dni=" + dni + ", nombre=" + nombre + ", primerApellido=" + primerApellido
-				+ ", segundoApellido=" + segundoApellido + ", email=" + email + "]";
+		return "DatosCliente [dni=" + dni + ", nombre=" + nombre + ", primerApellido=" + primerAp
+				+ ", segundoApellido=" + segunAp + ", email=" + email + "]";
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(dni, email, nombre, primerApellido, segundoApellido);
+		return Objects.hash(dni, email, nombre, primerAp, segunAp);
 	}
 
 	@Override
@@ -99,8 +99,8 @@ public class DatosCliente implements Serializable {
 			return false;
 		DatosCliente other = (DatosCliente) obj;
 		return Objects.equals(dni, other.dni) && Objects.equals(email, other.email)
-				&& Objects.equals(nombre, other.nombre) && Objects.equals(primerApellido, other.primerApellido)
-				&& Objects.equals(segundoApellido, other.segundoApellido);
+				&& Objects.equals(nombre, other.nombre) && Objects.equals(primerAp, other.primerAp)
+				&& Objects.equals(segunAp, other.segunAp);
 	}
 	
 }
