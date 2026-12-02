@@ -80,13 +80,10 @@ public class GestionReservasUsuario implements IGestionReservasUsuario {
 	//Stateful
 	@Override
 	public List<Habitacion> consultarDisponibilidad(long idHotel, LocalDate fechaEntrada, LocalDate fechaSalida) {
-		for (ReservaTipoHabitacion linea : habitacionesBloqueadas) {
-			gestorBloqueos.eliminaBloqueoManual(linea);
-		}
-		this.habitacionesBloqueadas.clear();
 		this.seleccionado = hotelDAO.verHotelId(idHotel);
 		this.entrada = fechaEntrada;
 		this.salida = fechaSalida;
+		this.habitacionesBloqueadas.clear();
 		if (seleccionado == null) {
 			return new ArrayList<>();
  		}
@@ -121,6 +118,12 @@ public class GestionReservasUsuario implements IGestionReservasUsuario {
 		}
 		
 		if (hReal != null) {
+			int ocupadasBD = calcularOcupadasTipo(hReal.getTipo());
+			int ocupadasPorBloqueos = gestorBloqueos.consultarHabitacionesBloqueadas(hReal);
+			int libres = hReal.getDisponibles() - (ocupadasBD + ocupadasPorBloqueos);
+			if (numHabitaciones <= 0 || numHabitaciones > libres) {
+				return false;
+			}
 			ReservaTipoHabitacion linea = new ReservaTipoHabitacion();
 			linea.setHabitacion(hReal);
 			linea.setNumHabitaciones(numHabitaciones);

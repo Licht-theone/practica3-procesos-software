@@ -2,6 +2,7 @@ package es.unican.ps.utils;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.logging.Logger;
 
 import es.unican.ps.clases.Habitacion;
 import es.unican.ps.clases.ReservaTipoHabitacion;
@@ -16,6 +17,8 @@ import jakarta.ejb.TimerService;
 @Singleton
 public class GestorBloqueos {
 
+    private static final Logger LOGGER = Logger.getLogger(GestorBloqueos.class.getName());
+
     @Resource
     private TimerService timer;
 
@@ -26,6 +29,9 @@ public class GestorBloqueos {
 
         // Programar liberacion en 10 minutos (600000ms)
         timer.createSingleActionTimer(600000, new TimerConfig(linea, false));
+        LOGGER.info("GestorBloqueos: bloqueadas " + linea.getNumHabitaciones()
+                + " hab(s) de tipo " + linea.getHabitacion().getTipo()
+                + " (idHab=" + linea.getHabitacion().getId() + "). Total bloqueos activos=" + bloqueosActivos.size());
     }
 
     public void eliminaBloqueoManual(ReservaTipoHabitacion linea) {
@@ -46,6 +52,7 @@ public class GestorBloqueos {
         }
 
         cancelarTimerAsociado(linea);
+        LOGGER.info("GestorBloqueos: liberado bloqueo manual. Total bloqueos activos=" + bloqueosActivos.size());
     }
 
     public boolean eliminaBloqueo(long idHotel, TipoHabitacion tipo, int cantidad) {

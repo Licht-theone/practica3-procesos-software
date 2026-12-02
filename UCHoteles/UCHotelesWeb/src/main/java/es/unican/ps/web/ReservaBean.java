@@ -31,26 +31,25 @@ public class ReservaBean implements Serializable {
     @EJB
     private IGestionReservasUsuario gestionReservas;
 
-    // Criterios de busqueda
+    //criterios de busqueda
     private String nombreHotel;
     private String localidad;
 
-    // Resultados de busqueda y seleccion
+    //resultados de busqueda y seleccion
     private List<Hotel> hotelesEncontrados = new ArrayList<>();
     private Hotel hotelSeleccionado;
     private LocalDate fechaEntrada;
     private LocalDate fechaSalida;
 
-    // Disponibilidad y seleccion de habitaciones
+    //disponibilidad y seleccion de habitaciones
     private List<HabitacionSeleccion> habitacionesDisponibles = new ArrayList<>();
     private List<HabitacionSeleccion> habitacionesBloqueadas = new ArrayList<>();
     private double importeTotal;
 
-    // Datos del cliente y pago
+    //datos del cliente y pago
     private DatosCliente cliente = new DatosCliente();
     private DatosPago pago = new DatosPago();
 
-    // Reserva confirmada
     private Reserva reservaConfirmada;
 
     public ReservaBean() {
