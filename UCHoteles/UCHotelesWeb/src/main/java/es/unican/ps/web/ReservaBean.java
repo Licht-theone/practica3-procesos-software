@@ -293,8 +293,6 @@ public class ReservaBean implements Serializable {
         return TipoTarjeta.values();
     }
 
-    // Getters y setters
-
     public String getNombreHotel() {
         return nombreHotel;
     }
