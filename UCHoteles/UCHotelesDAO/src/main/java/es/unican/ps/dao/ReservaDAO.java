@@ -53,7 +53,8 @@ public class ReservaDAO implements IReservaDAO {
 
 	@Override
 	public List<Reserva> listarReservasHotel(String hotel) {
-		TypedQuery<Reserva> query = em.createQuery("SELECT r FROM Reserva r WHERE r.hotel.nombre = :nombre", Reserva.class);
+		TypedQuery<Reserva> query = em.createQuery(
+				"SELECT r FROM Reserva r WHERE r.hotel.nombre = :nombre ORDER BY r.entrada ASC", Reserva.class);
 	    query.setParameter("nombre", hotel);
 	    return query.getResultList();
 	}

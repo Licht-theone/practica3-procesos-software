@@ -27,7 +27,7 @@ public class ReservaTipoHabitacion implements Serializable{
 	@JoinColumn(name = "reserva_fk")
 	private Reserva reserva;
 	
-	private int numHabitaciones;
+	private int numHab;
 	
 	@ManyToOne
 	@JoinColumn(name = "habitacion_fk")
@@ -50,7 +50,7 @@ public class ReservaTipoHabitacion implements Serializable{
 		super();
 		this.id = id;
 		this.reserva = reserva;
-		this.numHabitaciones = numHabitaciones;
+		this.numHab = numHabitaciones;
 		this.habitacion = habitacion;
 	}
 	public long getId() {
@@ -66,10 +66,10 @@ public class ReservaTipoHabitacion implements Serializable{
 		this.reserva = reserva;
 	}
 	public int getNumHabitaciones() {
-		return numHabitaciones;
+		return numHab;
 	}
 	public void setNumHabitaciones(int numHabitaciones) {
-		this.numHabitaciones = numHabitaciones;
+		this.numHab = numHabitaciones;
 	}
 	public Habitacion getHabitacion() {
 		return habitacion;
@@ -79,12 +79,12 @@ public class ReservaTipoHabitacion implements Serializable{
 	}
 	@Override
 	public String toString() {
-		return "ReservaTipoHabitacion [id=" + id + ", numHabitaciones=" + numHabitaciones
+		return "ReservaTipoHabitacion [id=" + id + ", numHabitaciones=" + numHab
 				+ ", habitacion=" + habitacion + "]";
 	}
 	@Override
 	public int hashCode() {
-		return Objects.hash(habitacion, Long.valueOf(id), Integer.valueOf(numHabitaciones));
+		return Objects.hash(habitacion, Long.valueOf(id), Integer.valueOf(numHab));
 	}
 	@Override
 	public boolean equals(Object obj) {
@@ -96,7 +96,7 @@ public class ReservaTipoHabitacion implements Serializable{
 			return false;
 		ReservaTipoHabitacion other = (ReservaTipoHabitacion) obj;
 		return Objects.equals(habitacion, other.habitacion) && id == other.id
-				&& numHabitaciones == other.numHabitaciones;
+				&& numHab == other.numHab;
 	}
 	
 	
