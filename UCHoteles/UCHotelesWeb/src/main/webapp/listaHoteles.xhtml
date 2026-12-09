@@ -15,21 +15,21 @@
             <h:messages globalOnly="true" styleClass="error-msg" />
 
             <h:panelGrid columns="3" styleClass="form-grid">
-                <h:outputLabel for="fechaEntrada" value="Fecha de Entrada (aaaa-mm-dd):" />
+                <h:outputLabel for="fechaEntrada" value="Fecha de Entrada (dd-mm-aaaa):" />
                 <h:inputText id="fechaEntrada" value="#{reservaBean.fechaEntrada}"
                              required="true"
                              requiredMessage="Debe introducir la fecha de entrada"
-                             converterMessage="Formato de fecha inválido (use aaaa-mm-dd)">
-                    <f:convertDateTime type="localDate" pattern="yyyy-MM-dd" />
+                             converterMessage="Formato de fecha inválido (use dd-mm-aaaa)">
+                    <f:convertDateTime type="localDate" pattern="dd-MM-yyyy" />
                 </h:inputText>
                 <h:message for="fechaEntrada" styleClass="error-msg" />
 
-                <h:outputLabel for="fechaSalida" value="Fecha de Salida (aaaa-mm-dd):" />
+                <h:outputLabel for="fechaSalida" value="Fecha de Salida (dd-mm-aaaa):" />
                 <h:inputText id="fechaSalida" value="#{reservaBean.fechaSalida}"
                              required="true"
                              requiredMessage="Debe introducir la fecha de salida"
-                             converterMessage="Formato de fecha inválido (use aaaa-mm-dd)">
-                    <f:convertDateTime type="localDate" pattern="yyyy-MM-dd" />
+                             converterMessage="Formato de fecha inválido (use dd-mm-aaaa)">
+                    <f:convertDateTime type="localDate" pattern="dd-MM-yyyy" />
                 </h:inputText>
                 <h:message for="fechaSalida" styleClass="error-msg" />
             </h:panelGrid>

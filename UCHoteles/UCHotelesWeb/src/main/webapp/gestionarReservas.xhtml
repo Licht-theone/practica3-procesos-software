@@ -45,10 +45,14 @@
                     <h:outputText value="#{gestionReservasBean.reservaEncontrada.hotel.nombre}" />
 
                     <h:outputLabel value="Fecha Entrada:" />
-                    <h:outputText value="#{gestionReservasBean.reservaEncontrada.fechaEntrada}" />
+                    <h:outputText value="#{gestionReservasBean.reservaEncontrada.fechaEntrada}">
+                        <f:convertDateTime type="localDate" pattern="dd-MM-yyyy" />
+                    </h:outputText>
 
                     <h:outputLabel value="Fecha Salida:" />
-                    <h:outputText value="#{gestionReservasBean.reservaEncontrada.fechaSalida}" />
+                    <h:outputText value="#{gestionReservasBean.reservaEncontrada.fechaSalida}">
+                        <f:convertDateTime type="localDate" pattern="dd-MM-yyyy" />
+                    </h:outputText>
 
                     <h:outputLabel value="Cliente:" />
                     <h:outputText value="#{gestionReservasBean.reservaEncontrada.cliente.nombre} #{gestionReservasBean.reservaEncontrada.cliente.primerApellido}" />

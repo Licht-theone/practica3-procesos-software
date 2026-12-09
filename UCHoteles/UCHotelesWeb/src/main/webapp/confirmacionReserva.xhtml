@@ -21,10 +21,14 @@
             <h:outputText value="#{reservaBean.reservaConfirmada.hotel.nombre}" />
 
             <h:outputLabel value="Fecha de Entrada:" />
-            <h:outputText value="#{reservaBean.reservaConfirmada.fechaEntrada}" />
+            <h:outputText value="#{reservaBean.reservaConfirmada.fechaEntrada}">
+                <f:convertDateTime type="localDate" pattern="dd-MM-yyyy" />
+            </h:outputText>
 
             <h:outputLabel value="Fecha de Salida:" />
-            <h:outputText value="#{reservaBean.reservaConfirmada.fechaSalida}" />
+            <h:outputText value="#{reservaBean.reservaConfirmada.fechaSalida}">
+                <f:convertDateTime type="localDate" pattern="dd-MM-yyyy" />
+            </h:outputText>
 
             <h:outputLabel value="Cliente:" />
             <h:outputText value="#{reservaBean.reservaConfirmada.cliente.nombre} #{reservaBean.reservaConfirmada.cliente.primerApellido}" />

@@ -14,9 +14,15 @@
         <p>
             <strong>Hotel:</strong> <h:outputText value="#{reservaBean.hotelSeleccionado.nombre}" />
             &#160;|&#160;
-            <strong>Entrada:</strong> <h:outputText value="#{reservaBean.fechaEntrada}" />
+            <strong>Entrada:</strong>
+            <h:outputText value="#{reservaBean.fechaEntrada}">
+                <f:convertDateTime type="localDate" pattern="dd-MM-yyyy" />
+            </h:outputText>
             &#160;|&#160;
-            <strong>Salida:</strong> <h:outputText value="#{reservaBean.fechaSalida}" />
+            <strong>Salida:</strong>
+            <h:outputText value="#{reservaBean.fechaSalida}">
+                <f:convertDateTime type="localDate" pattern="dd-MM-yyyy" />
+            </h:outputText>
         </p>
 
         <h:form id="disponibilidadForm">
