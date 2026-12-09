@@ -11731,16 +11731,17 @@
 											"model": {
 												"$ref": "AAAAAAGg9w8+uX23rZg="
 											},
-											"visible": false,
 											"font": "Arial;13;0",
-											"left": 1128,
-											"top": 428,
+											"left": 1120,
+											"top": 431,
+											"width": 7.22998046875,
 											"height": 13,
-											"alpha": 0.5235987755982988,
-											"distance": 25,
+											"alpha": -5.497787267713839,
+											"distance": 25.45584412271571,
 											"hostEdge": {
 												"$ref": "AAAAAAGg9w8+uX25Mj8="
-											}
+											},
+											"text": "1"
 										},
 										{
 											"_type": "UMLQualifierCompartmentView",
@@ -13963,7 +13964,8 @@
 											"$ref": "AAAAAAGg9w8aaXt6GYc="
 										},
 										"visibility": "private",
-										"navigable": "navigable"
+										"navigable": "navigable",
+										"multiplicity": "1"
 									}
 								}
 							],
@@ -17473,7 +17475,7 @@
 											"top": 142,
 											"width": 690.75830078125,
 											"height": 13,
-											"text": "+cancelarReserva(id: long, dni: String): boolean",
+											"text": "+cancelarReserva(id: long, dni: String): Reserva",
 											"horizontalAlignment": 0
 										},
 										{
@@ -17854,7 +17856,7 @@
 											"top": 144,
 											"width": 492.2353515625,
 											"height": 13,
-											"text": "+eliminarTipoHabitacionEnHotel(h: hotel, habitacion: Habitacion): boolean",
+											"text": "+eliminarTipoHabitacionEnHotel(h: hotel, tipo: TipoHabitacion): boolean",
 											"horizontalAlignment": 0
 										},
 										{
@@ -17888,7 +17890,7 @@
 											"top": 174,
 											"width": 492.2353515625,
 											"height": 13,
-											"text": "+anhadirTipoHabitacionEnHotel(h: Hotel, t: TipoHabitacion): boolean",
+											"text": "+anhadirTipoHabitacionEnHotel(h: Hotel, habitacion: Habitacion): boolean",
 											"horizontalAlignment": 0
 										}
 									],
@@ -18561,7 +18563,7 @@
 											"top": 240,
 											"width": 299.52685546875,
 											"height": 13,
-											"text": "+verHotelNombre(nombre: String): Hotel",
+											"text": "+verHotel(nombre: String): Hotel",
 											"horizontalAlignment": 0
 										},
 										{
@@ -18942,7 +18944,7 @@
 											"top": -151,
 											"width": 289.37060546875,
 											"height": 13,
-											"text": "+crearReserva(Reserva r): Reserva",
+											"text": "+crearReserva(r: Reserva): Reserva",
 											"horizontalAlignment": 0
 										},
 										{
@@ -20216,7 +20218,7 @@
 											"top": 778,
 											"width": 493.2353515625,
 											"height": 13,
-											"text": "+eliminarTipoHabitacionEnHotel(h: hotel, habitacion: Habitacion): boolean",
+											"text": "+eliminarTipoHabitacionEnHotel(h: hotel, tipo: TipoHabitacion): boolean",
 											"horizontalAlignment": 0
 										},
 										{
@@ -20250,7 +20252,7 @@
 											"top": 808,
 											"width": 493.2353515625,
 											"height": 13,
-											"text": "+anhadirTipoHabitacionEnHotel(h: Hotel, t: TipoHabitacion): boolean",
+											"text": "+anhadirTipoHabitacionEnHotel(h: Hotel, habitacion: Habitacion): boolean",
 											"horizontalAlignment": 0
 										}
 									],
@@ -20715,7 +20717,7 @@
 											"top": 632,
 											"width": 691.75830078125,
 											"height": 13,
-											"text": "+cancelarReserva(id: long, dni: String): boolean",
+											"text": "+cancelarReserva(id: long, dni: String): Reserva",
 											"horizontalAlignment": 0
 										},
 										{
@@ -20998,7 +21000,7 @@
 											"top": 570,
 											"width": 300.52685546875,
 											"height": 13,
-											"text": "+verHotelNombre(nombre: String): Hotel",
+											"text": "+verHotel(nombre: String): Hotel",
 											"horizontalAlignment": 0
 										},
 										{
@@ -21281,7 +21283,7 @@
 											"top": 731,
 											"width": 290.37060546875,
 											"height": 13,
-											"text": "+crearReserva(Reserva r): Reserva",
+											"text": "+crearReserva(r: Reserva): Reserva",
 											"horizontalAlignment": 0
 										},
 										{
@@ -21732,7 +21734,9 @@
 									"_parent": {
 										"$ref": "AAAAAAGhHDy8a7SrOpU="
 									},
-									"type": "boolean",
+									"type": {
+										"$ref": "AAAAAAGg9utovyC+QAo="
+									},
 									"direction": "return"
 								},
 								{
@@ -21994,9 +21998,9 @@
 									"_parent": {
 										"$ref": "AAAAAAGhHECbg7wrtQQ="
 									},
-									"name": "habitacion",
+									"name": "tipo",
 									"type": {
-										"$ref": "AAAAAAGg9uthuCCVlVk="
+										"$ref": "AAAAAAGhC2nLvOW5yvk="
 									}
 								},
 								{
@@ -22065,8 +22069,10 @@
 									"_parent": {
 										"$ref": "AAAAAAGhHECd17w90vM="
 									},
-									"name": "t",
-									"type": "TipoHabitacion"
+									"name": "habitacion",
+									"type": {
+										"$ref": "AAAAAAGg9uthuCCVlVk="
+									}
 								},
 								{
 									"_type": "UMLParameter",
@@ -22173,7 +22179,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGhHDImka0YcP8="
 							},
-							"name": "verHotelNombre",
+							"name": "verHotel",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -22360,8 +22366,8 @@
 									"_parent": {
 										"$ref": "AAAAAAGhHEQGUMJo6c8="
 									},
-									"name": "Reserva r",
-									"type": ""
+									"name": "r",
+									"type": "Reserva"
 								},
 								{
 									"_type": "UMLParameter",
