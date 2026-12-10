@@ -108,7 +108,7 @@ public class GestionReservasUsuario implements IGestionReservasUsuario {
 	//Stateful
 	@Override
 	public boolean bloquearHabitaciones(long idHotel, TipoHabitacion tipo, int numHabitaciones) {
-		if (seleccionado == null) return false;
+		if (seleccionado == null || seleccionado.getId() != idHotel) return false;
 		Habitacion hReal = null;
 		for (Habitacion h: seleccionado.getHabitaciones()) {
 			if (h.getTipo() == tipo) {
@@ -161,20 +161,6 @@ public class GestionReservasUsuario implements IGestionReservasUsuario {
 		
 		return persistida;
 	}
-
-	/**
-	 * Metodo auxiliar para mostrar el importe sin crear la reserva permanente
-	 * @return el importe actual antes de formalizar la reserva
-	 */
-	public double calcularImportePrevioAReserva() {
-		Reserva r = new Reserva();
-		r.setFechaEntrada(entrada);
-		r.setFechaSalida(salida);
-		for (ReservaTipoHabitacion linea: habitacionesBloqueadas) {
-			r.addLineaReserva(linea);
-		}
-		return r.getImporte();
-	}
 	
 	//Stateful
 	@Override
@@ -194,7 +180,7 @@ public class GestionReservasUsuario implements IGestionReservasUsuario {
 			gestorBloqueos.eliminaBloqueoManual(lineaABorrar);
 			return true;
 		}
-		return gestorBloqueos.eliminaBloqueo(idHotel, tipo, cantidad);
+		return false;
 	}
 	
 	/**

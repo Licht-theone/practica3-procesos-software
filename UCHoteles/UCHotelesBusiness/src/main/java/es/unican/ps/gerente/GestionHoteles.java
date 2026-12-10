@@ -49,11 +49,7 @@ public class GestionHoteles implements IGestionHoteles {
 		Hotel hotelActualizado = consultarHotel(h.getNombre()); //instancia mas reciente
 		if (hotelActualizado != null) {
 			hotelActualizado.addHabitacion(habitacion);
-			if (modificarHabitaciones(hotelActualizado)) {
-				return true;
-			} else {
-				return false;
-			}
+			return modificarHabitaciones(hotelActualizado);	
 		} else {
 			return false;
 		}

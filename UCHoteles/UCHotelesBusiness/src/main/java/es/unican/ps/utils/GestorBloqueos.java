@@ -55,21 +55,6 @@ public class GestorBloqueos {
         LOGGER.info("GestorBloqueos: liberado bloqueo manual. Total bloqueos activos=" + bloqueosActivos.size());
     }
 
-    public boolean eliminaBloqueo(long idHotel, TipoHabitacion tipo, int cantidad) {
-        for (ReservaTipoHabitacion b : bloqueosActivos) {
-            if (b.getHabitacion() != null
-                    && b.getHabitacion().getTipo() == tipo
-                    && b.getNumHabitaciones() == cantidad
-                    && b.getHabitacion().getHotel() != null
-                    && b.getHabitacion().getHotel().getId() == idHotel) {
-                bloqueosActivos.remove(b);
-                cancelarTimerAsociado(b);
-                return true;
-            }
-        }
-        return false;
-    }
-
     private void cancelarTimerAsociado(ReservaTipoHabitacion linea) {
         try {
             for (Timer t : timer.getTimers()) {
