@@ -36,7 +36,7 @@ public class HotelDAO implements IHotelDAO {
 
 	@Override
 	public List<Hotel> verHotelesLocalidad(String localidad) {
-		TypedQuery<Hotel> query = em.createQuery("SELECT h FROM Hotel h WHERE h.localidad = :localidad", Hotel.class);
+		TypedQuery<Hotel> query = em.createQuery("SELECT h FROM Hotel h WHERE h.locali = :localidad", Hotel.class);
         query.setParameter("localidad", localidad);
         return query.getResultList();
 	}
